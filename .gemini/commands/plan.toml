@@ -1,0 +1,18 @@
+# Üretildi: .claude/commands/plan.md — o dosya değişince bunu da güncelle (.gemini/README.md).
+description = "Segment PLAN: plan from an Approved spec → approval recorded in the plan. Always stops."
+prompt = '''
+Read AGENTS.md, docs/roles/developer.md, and workflows/segments.md. Run the PLAN segment for
+spec {{args}}.
+
+Entry check first: refuse with the segment's exact message unless specs/active/{{args}}-*.md
+says "Status: Approved". Then prompts/plan.md, the plan approval gate (under Approvals: auto in AGENTS.md: the independent
+plan check by the reviewer subagent, prompts/review.md §Plan check, recorded with ./scripts/gate
+triage {{args}} --plan --auto, then ./scripts/gate approve-plan {{args}} --auto), record
+"Approved by / on: <name, or auto>, <date>" in specs/plans/{{args}}-plan.md, write the handoff, STOP.
+Write no code; never start the build.
+
+---
+Gemini CLI notu: Gemini'de salt okunur "reviewer" alt ajanı yoktur. İnceleme (REVIEW) ve plan
+denetimi gereken yerde kendin inceleme yapma: dur ve insana YENİ bir Gemini oturumu açmasını söyle;
+o oturum yalnız diff + spec + plan ile prompts/review.md'yi uygular (AGENTS.md, değişmez kural 3).
+'''
