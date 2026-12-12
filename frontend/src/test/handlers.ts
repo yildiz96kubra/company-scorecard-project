@@ -5,13 +5,13 @@ import type { HealthReport } from '../api/client';
 /** Test sunucusunun gövdeleri, üretilen şema tiplerine uyar (Y6; plan 0001, sağlık sözleşmesi). */
 export const healthyReport: HealthReport = {
   status: 'ok',
-  version: '0.1.0',
+  version: '0.2.0',
   database: { status: 'connected', majorVersion: 18 },
 };
 
 export const degradedReport: HealthReport = {
   status: 'degraded',
-  version: '0.1.0',
+  version: '0.2.0',
   database: { status: 'unreachable', majorVersion: null },
 };
 

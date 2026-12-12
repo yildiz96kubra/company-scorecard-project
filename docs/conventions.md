@@ -26,6 +26,9 @@
 | npm | Node ile gelen | `package-lock.json` commit edilir |
 | React / TypeScript / Vite | 19 / 5.9 strict / 8 | `package.json` + lock (TS 5.9: typescript-eslint ve openapi-typescript henüz 6+/7'yi desteklemiyor) |
 | ESLint | 10 | `package.json` + lock (plan 0001, A-4) |
+| ASP.NET Core Identity, EFCore.NamingConventions | 10 | `Directory.Packages.props` (spec 0002) |
+| react-router | 8 | `package.json` + lock (spec 0002) |
+| dotnet-ef | 10 | `dotnet-tools.json` (yerel araç; `dotnet tool restore`) |
 
 ## Naming
 

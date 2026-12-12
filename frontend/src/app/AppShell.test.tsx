@@ -43,7 +43,7 @@ describe('AppShell', () => {
     expect(window.location.href).toBe(initialUrl);
     expect(screen.getByText('içerik')).toBeInTheDocument();
 
-    expect(within(nav).getByText(/Şirket Karnesi v0\.1\.0/)).toBeInTheDocument();
+    expect(within(nav).getByText(/Şirket Karnesi v0\.2\.0/)).toBeInTheDocument();
   });
 
   it('AC4_header_shows_name_org_role_and_sign_out', async () => {
