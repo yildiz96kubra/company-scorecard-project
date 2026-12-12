@@ -3,7 +3,7 @@
 - Status: Draft
 - Mode: lite
 - Plan: `specs/plans/0002-plan.md`
-- Self-critique: pending
+- Self-critique: done
 
 ## Intent
 Şirket Karnesi'nin her ekranı bir kuruma ait veriyle çalışacak; bu yüzden önce bir şirketin kendi
@@ -37,12 +37,12 @@ sıfırlama (ayrı spec'ler), iş ekranları, kurum ayarlarının değiştirilme
   kilitlenir; kilitliyken doğru parola da reddedilir ve "Hesap geçici olarak kilitlendi" gösterilir.
   Başarılı giriş hatalı deneme sayacını sıfırlar.
 - R8: Deneme sınırı — aynı istemciden kısa sürede çok fazla giriş veya kayıt denemesi geldiğinde
-  istek reddedilir ve "Çok fazla deneme" gösterilir.
-  [NEEDS CLARIFICATION: Deneme sınırının sayıları ne olsun? Öneri: giriş 10 deneme/dakika, kayıt 5 deneme/saat, istemci (IP) başına.]
+  istek reddedilir ve "Çok fazla deneme" gösterilir. Sınır istemci (IP) başınadır: giriş için
+  dakikada 10 deneme, kayıt için saatte 5 deneme.
 - R9: Oturum — oturum 12 saat hareketsizlikten sonra sona erer (her kullanımda süre yenilenir).
   "Beni hatırla" seçilirse oturum tarayıcı kapansa da 14 gün sürer. "Çıkış yap" oturumu bu
-  cihazda hemen bitirir ve giriş ekranına götürür.
-  [NEEDS CLARIFICATION: "Çıkış yap" yalnız bu cihazdaki oturumu mu bitirsin, kullanıcının tüm cihazlarındaki oturumları mı? Öneri: yalnız bu cihaz; "tüm cihazlardan çık" parola değişikliği spec'inde.]
+  cihazda hemen bitirir ve giriş ekranına götürür; kullanıcının başka cihazlardaki oturumları
+  sürer ("tüm cihazlardan çık" parola değiştirme spec'inde).
 - R10: Varsayılan ret — giriş yapmamış biri uygulama ekranlarını ve verisini göremez; uygulamanın
   bir adresini açarsa giriş ekranına yönlendirilir ve girişten sonra açmak istediği sayfaya döner.
   Oturumsuz erişilebilen yalnız giriş, kayıt ve sağlık kontrolüdür. Oturumu açıkken giriş veya
@@ -106,8 +106,11 @@ sıfırlama (ayrı spec'ler), iş ekranları, kurum ayarlarının değiştirilme
   veri silme yöntemi; güvenlik başlıkları (B-9); iş ekranları ve iş verisi.
 - Sensitive area: H1, H2, H3 — kiracı izolasyonu, kimlik doğrulama ve yetkilendirme, kullanıcı kişisel verisi.
 - Split: clarify'da bölündü (davet ve rol yönetimi, Google/Microsoft girişi, e-posta doğrulama ve
-  parola sıfırlama ayrı spec'ler).
-  [NEEDS CLARIFICATION: Kalan kapsam 18 kabul kriteri; daha da bölünsün mü? Öneri: bölünmesin — kayıt, giriş ve izolasyon birbirinden ayrı sevk edilemez; kilitleme ve deneme sınırı da girişin güvenlik ön koşuludur.]
+  parola sıfırlama ayrı spec'ler). Kalan kapsam 18 kriterle bir arada tutuldu — insan, 2026-12-12:
+  kayıt, giriş ve izolasyon ayrı sevk edilemez; kilitleme ve deneme sınırı girişin güvenlik ön koşulu.
+- Hesap varlığının sızması (bilinçli kabul, insan, 2026-12-12): kayıt "bu e-posta ile hesap var"
+  der ve kilit mesajı yalnız var olan hesapta görünür; e-posta doğrulaması olmadan önlenemez,
+  deneme sınırı riski azaltır. Giriş hatası ise kayıtlı olmayan e-postada da aynıdır (R6).
 
 ## Acceptance criteria
 - [ ] AC-1 — Geçerli bilgilerle kayıt kurumu oluşturur, kullanıcıyı `sahip` yapar, oturumu açar ve
@@ -127,7 +130,7 @@ sıfırlama (ayrı spec'ler), iş ekranları, kurum ayarlarının değiştirilme
 - [ ] AC-6 — Art arda 5 hatalı parola denemesinden sonra 6. denemede doğru parola da reddedilir ve
   "Hesap geçici olarak kilitlendi" görünür; 15 dakika sonra doğru parola kabul edilir; 4 hatalı
   denemeden sonra başarılı giriş sayacı sıfırlar.
-- [ ] AC-7 — Deneme sınırı aşıldığında giriş ve kayıt istekleri reddedilir ve "Çok fazla deneme"
+- [ ] AC-7 — Aynı istemciden dakikada 10'u aşan giriş ve saatte 5'i aşan kayıt denemesi reddedilir ve "Çok fazla deneme"
   görünür; sınır penceresi geçince yeniden kabul edilir.
 - [ ] AC-8 — Gönderim sürerken giriş ve kayıt formlarının alanları ve düğmesi etkisizdir, düğme
   meşgul olarak işaretlenir; çift tıklama ikinci istek göndermez.
