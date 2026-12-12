@@ -68,6 +68,41 @@
 - Tutar girişi ve gösterimi `tr-TR`: binlik ayraç, kuruşsuz varsayılan gösterim; saklama 2 ondalık.
 - Her kiracı tablosunda `org_id` zorunludur (`docs/security.md`, Kiracı izolasyonu).
 
+## Arayüz görsel dili ve mockup'lar
+
+Kaynak: brief s. 3–4'teki üç mockup (Karne, Teklif Hattı, İş ve Gelir Planı) — bilgi mimarisi
+korunur. Kural ve gerekçe: [ADR 0002](decisions/0002-mockup-spec-bagi.md).
+
+- **Mockup kuralı:** kullanıcı arayüzü olan her spec, ANALYZE'da üretilen bir Claude artifact
+  mockup'ına bağlanır: spec'in `User experience` bölümünde
+  `Design reference: <artifact bağlantısı> — version <sürüm kimliği>`. Mockup spec'teki her durumu
+  (boş, yükleniyor, hata, başarılı, yetkisiz) gösterir; spec onayı o sürümü tasarım hedefi yapar;
+  mockup değişirse spec revizyonu gerekir. Mockup depoya kopyalanmaz (ANEW-0006).
+- **Yerleşim:** solda sabit lacivert kenar çubuğu (logo "ŞİRKET **KARNESİ**", menü: Karne,
+  Teklif Hattı, İşler ve Gelir, Giderler, Hedefler, Ayarlar; altta sürüm ve kurum adı); üstte
+  beyaz başlık çubuğu (solda sayfa başlığı, sağda "Ad Soyad (Rol)" + baş harfli yuvarlak avatar);
+  içerikte sayfa başlığı + gri alt satır, altında kart ızgarası (geniş ana kart + dar yan kartlar).
+- **Renkler** (Tailwind slate/blue paletine denk):
+
+  | Rol | Renk |
+  |---|---|
+  | Kenar çubuğu, koyu kahraman kart | `#0f172a` (aktif menü `#2563eb`, logo vurgusu `#60a5fa`) |
+  | Sayfa zemini · kart · kart kenarlığı | `#f1f5f9` · `#ffffff` · `#e2e8f0` |
+  | Birincil eylem, gerçekleşme çubuğu, avatar | `#2563eb` |
+  | Hedef çubuğu (grafik) | `#cbd5e1` |
+  | Olumsuz tutar (geciken tahsilat) | `#991b1b` |
+  | Seçili satır · bilgi kutusu (olumlu) | `#eff6ff` · `#f0fdf4` |
+
+- **Durum rozetleri** (büyük harf, yuvarlak hap): TAHSİL EDİLDİ / KAZANILDI → yeşil
+  (`#d1fae5` zemin); GECİKTİ / KAYBEDİLDİ → kırmızı (`#fee2e2`); REVİZYONDA → amber (`#fef3c7`);
+  GÖNDERİLDİ / BEKLİYOR → mavi (açık mavi zemin); TASLAK → gri (`#e2e8f0`). GECİKTİ rozeti gün
+  sayısını taşır ("GECİKTİ · 24 g").
+- **Tipografi ve tutarlar:** sans-serif; kart başlıkları küçük, büyük harf, aralıklı, gri;
+  kahraman sayılar iri ve kalın. Tutarlar `₺` ile, özetlerde K/M kısaltmalı (`₺4,50M`,
+  `₺612K`), tablolarda kısaltmalı, ayrıntıda tam; "KDV hariç" ibaresi sayfa alt satırında.
+- **Mockup verisi** kurgusaldır (brief'teki gibi: "Boreas Mühendislik A.Ş."); gerçek şirket veya
+  kişi adı kullanılmaz.
+
 ## Known traps
 
 - **T1:** EF Core global kiracı filtresi ham SQL'de (`FromSql`, Dapper) ve `IgnoreQueryFilters`

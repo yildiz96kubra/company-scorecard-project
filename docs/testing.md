@@ -29,7 +29,9 @@
   ile başlar ve sonunda kaldırılır; testler birbirinin verisine güvenmez (her test kendi kurumunu
   oluşturur — bu aynı zamanda H1'i doğal olarak sınar).
 - UI ekran görüntüleri (Evidence for UI criteria): VERIFY oturumu, depo dışında headless bir
-  tarayıcı betiğiyle (Playwright) alır; betik ve görüntüler depoya ve check'e girmez.
+  tarayıcı betiğiyle (Playwright) alır; betik ve görüntüler depoya ve check'e girmez. Her görüntü
+  spec'in `Design reference` satırındaki mockup sürümüyle (ADR 0002) durum durum karşılaştırılır;
+  SHIP galerisinde mockup ve ekran görüntüsü yan yana gösterilir.
 
 ## What must be tested
 - Her iş kuralı (K1–K12, K7a, B1–B5, B7) ve veri kuralı (V1–V6) en az bir birim testiyle
