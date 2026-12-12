@@ -25,16 +25,25 @@ Sürümler ve sabitleme: [`docs/conventions.md`](docs/conventions.md); yapı:
 # 1) PostgreSQL 18
 docker run -d --name scorecard-db -e POSTGRES_PASSWORD=<yerel-parola> -p 5432:5432 postgres:18
 
-# 2) API — bağlantı dizesi yalnız ortamdan ya da user-secrets'tan gelir (docs/security.md)
-export ConnectionStrings__ScoreCard="Host=localhost;Port=5432;Username=postgres;Password=<yerel-parola>;Database=postgres"
+# 2) Şema — tablo sahibi bağlantısıyla (RLS ve scorecard_app rolü dahil)
+export ConnectionStrings__ScoreCardMigrations="Host=localhost;Port=5432;Username=postgres;Password=<yerel-parola>;Database=postgres"
+dotnet run --project backend/src/Host -- migrate
+
+# 3) Uygulamanın giriş kullanıcısı: RLS'yi aşamayan scorecard_app grubuna üye (bir kez)
+docker exec scorecard-db psql -U postgres -c "CREATE ROLE scorecard_app_login LOGIN PASSWORD '<uygulama-parolası>' IN ROLE scorecard_app"
+
+# 4) API — bağlantı dizesi yalnız ortamdan ya da user-secrets'tan gelir (docs/security.md)
+export ConnectionStrings__ScoreCard="Host=localhost;Port=5432;Username=scorecard_app_login;Password=<uygulama-parolası>;Database=postgres"
 dotnet run --project backend/src/Host --urls http://localhost:5000
 
-# 3) Önyüz (Vite, /api isteklerini 5000'e yönlendirir; başka adres: SCORECARD_API_URL)
+# 5) Önyüz (Vite, /api isteklerini 5000'e yönlendirir; başka adres: SCORECARD_API_URL)
 npm ci --prefix frontend
 npm run --prefix frontend dev
 ```
 
 Bağlantı dizesi verilmezse API yine açılır; "Sistem durumu" veritabanını **ulaşılamıyor** gösterir.
+Uygulama açılınca giriş ekranı gelir: "Kurum oluşturun" ile ilk kurumu ve sahibini kaydedin.
+Uygulamayı süper kullanıcıyla (`postgres`) çalıştırmayın: süper kullanıcı RLS'yi aşar.
 
 ## Doğrulama
 

@@ -62,8 +62,12 @@ Her biri ArchUnitNET (backend) veya ESLint kuralı (önyüz) ile test edilir.
 - **Y4:** Modüllerin domain çekirdeği EF Core'a ve ASP.NET Core'a bağımlı değildir. SharedKernel
   hiçbir modüle bağımlı değildir.
 - **Y5 (H1):** `IgnoreQueryFilters` ve kiracı filtresini aşan erişim yalnız tek, adı açıkça
-  konmuş bir sistem bileşeninde bulunabilir (ör. kurum silme / haftalık özet zamanlayıcısı;
-  bileşen kiracı (H1) spec'inde adlandırılır — walking skeleton kiracı yapısını kapsamaz).
+  konmuş bir sistem bileşeninde bulunabilir. Bileşen: **`AccountDirectory`**
+  (`backend/src/Organizations/Accounts/AccountDirectory.cs`, spec 0002) — kiracısız e-posta dizinini
+  (`organizations.account_directory`) okuyup yazan ve girişte isteğin kiracısını kuran tek tip. Dizini
+  yalnız `organizations.find_account` fonksiyonuyla, tek e-posta için okur (tablo uygulama rolüne kapalı).
+  Kurum silme / haftalık özet zamanlayıcısı gibi yeni bir ihtiyaç bu bileşeni genişletir ya da
+  kendi spec'inde Y5'i değiştirir. Mimari test: `Y5_only_account_directory_bypasses_tenant_filter`.
 - **Y6:** Önyüz yalnız backend HTTP API'sini çağırır; API tipleri OpenAPI'den üretilir, elle
   yazılmaz.
 

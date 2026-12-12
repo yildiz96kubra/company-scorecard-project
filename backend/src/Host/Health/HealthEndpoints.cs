@@ -6,12 +6,12 @@ namespace ScoreCard.Host.Health;
 public static class HealthEndpoints
 {
     /// <summary>
-    /// <c>GET /api/health</c> — anonim (docs/security.md). API çalıştığı sürece her zaman 200;
+    /// <c>GET /api/health</c> (<c>/api</c> grubu altında) — anonim (docs/security.md). API çalıştığı sürece her zaman 200;
     /// durum gövdededir (plan 0001, sağlık sözleşmesi).
     /// </summary>
     public static IEndpointRouteBuilder MapHealthEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapGet("/api/health", GetHealthAsync)
+        app.MapGet("/health", GetHealthAsync)
             .WithName("GetHealth")
             .AllowAnonymous();
         return app;

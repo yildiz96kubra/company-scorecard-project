@@ -45,9 +45,9 @@ describe('SystemStatusPage', () => {
 
     expect(await within(card('VERİTABANI')).findByText('PostgreSQL 18')).toBeInTheDocument();
     expect(within(card('UYGULAMA')).getByText('ÇALIŞIYOR')).toBeInTheDocument();
-    expect(within(card('UYGULAMA')).getByText('v0.1.0')).toBeInTheDocument();
+    expect(within(card('UYGULAMA')).getByText('v0.2.0')).toBeInTheDocument();
     expect(within(card('API')).getByText('BAĞLI')).toBeInTheDocument();
-    expect(within(card('API')).getByText('v0.1.0')).toBeInTheDocument();
+    expect(within(card('API')).getByText('v0.2.0')).toBeInTheDocument();
     expect(within(card('API')).getByText(/^Yanıt süresi \d+ ms$/)).toBeInTheDocument();
     expect(within(card('VERİTABANI')).getByText('BAĞLI')).toBeInTheDocument();
     expect(screen.getByText(/son kontrol: bugün \d{2}:\d{2}/)).toBeInTheDocument();

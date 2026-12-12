@@ -79,7 +79,9 @@
 .shell-header {
   background: var(--color-card);
   border-bottom: 1px solid var(--color-border);
-  padding: 18px 28px;
+  padding: 12px 28px;
+  flex-wrap: wrap;
+  gap: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -92,5 +94,68 @@
 
 .shell-header-user {
   font-size: 13px;
+  color: var(--color-text-subtle);
+}
+
+/* Spec 0002: oturumdaki kullanıcı (R11). */
+.shell-header-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.shell-header-who {
+  text-align: right;
+  line-height: 1.35;
+}
+
+.shell-header-name {
+  font-weight: 600;
+}
+
+.shell-header-org {
+  font-size: 12px;
+  color: var(--color-text-subtle);
+}
+
+.shell-role {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: var(--color-selected-row);
+  color: var(--color-primary-hover);
+}
+
+.shell-sign-out {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--color-target-bar);
+  border-radius: 8px;
+  background: var(--color-card);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shell-welcome {
+  margin: 28px 28px 0;
+  max-width: 1180px;
+  background: var(--color-info-green);
+  border: 1px solid var(--color-pill-green-bg);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--color-pill-green-fg);
+}
+
+.session-checking {
+  padding: 64px 24px;
+  text-align: center;
   color: var(--color-text-subtle);
 }

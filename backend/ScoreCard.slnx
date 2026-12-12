@@ -2,9 +2,11 @@
   <Folder Name="/src/">
     <Project Path="src/SharedKernel/SharedKernel.csproj" />
     <Project Path="src/Host/Host.csproj" />
+    <Project Path="src/Organizations/Organizations.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Host.Tests/Host.Tests.csproj" />
+    <Project Path="tests/Organizations.Tests/Organizations.Tests.csproj" />
     <Project Path="tests/Architecture.Tests/Architecture.Tests.csproj" />
     <Project Path="tests/Integration.Tests/Integration.Tests.csproj" />
   </Folder>

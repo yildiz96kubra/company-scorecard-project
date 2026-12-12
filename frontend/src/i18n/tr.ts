@@ -7,7 +7,81 @@ export const tr = {
   comingSoon: 'YAKINDA',
   versionLine: (version: string) => `Şirket Karnesi v${version}`,
   versionSubline: 'walking skeleton',
-  signInLater: "Oturum açma bir sonraki spec'te",
+  roles: { owner: 'SAHİP', sales: 'SATIŞ', finance: 'FİNANS', viewer: 'GÖRÜNTÜLEYİCİ' },
+  signOut: 'Çıkış yap',
+  welcome: (org: string) =>
+    `Hoş geldiniz. ${org} kurumu oluşturuldu; bu alanda yalnız kurumunuzun verisi görünür.`,
+  sessionChecking: 'Oturum kontrol ediliyor…',
+  auth: {
+    signIn: {
+      title: 'Giriş yapın',
+      subtitle: 'Şirket Karnesi hesabınızla devam edin.',
+      email: 'E-posta',
+      password: 'Parola',
+      rememberMe: 'Beni hatırla (14 gün)',
+      submit: 'Giriş yap',
+      submitting: 'Giriş yapılıyor…',
+      switchText: 'Kurumunuz henüz yok mu?',
+      switchLink: 'Kurum oluşturun',
+    },
+    signUp: {
+      title: 'Kurumunuzu oluşturun',
+      subtitle: 'Kaydı yapan kişi kurumun sahibi olur. Ekip arkadaşlarınızı sonra davet edersiniz.',
+      organizationName: 'Kurum adı',
+      organizationPlaceholder: 'Şirketinizin adı',
+      fullName: 'Ad soyad',
+      email: 'E-posta',
+      password: 'Parola',
+      passwordHint: 'En az 12 karakter. Uzun bir cümle iyi bir paroladır.',
+      currency: 'Para birimi',
+      currencyHint: 'Kurumun tüm tutarları bu para biriminde tutulur; sonradan değiştirilemez.',
+      currencies: { TRY: 'TRY — Türk lirası', USD: 'USD — ABD doları', EUR: 'EUR — Euro' },
+      submit: 'Kurumu oluştur',
+      submitting: 'Kurum oluşturuluyor…',
+      switchText: 'Hesabınız var mı?',
+      switchLink: 'Giriş yapın',
+    },
+    emailPlaceholder: 'ad@sirket.com',
+    laterNote:
+      "Google ve Microsoft ile giriş, parola sıfırlama ve e-posta doğrulama sonraki spec'lerde.",
+    alerts: {
+      invalid: {
+        title: 'E-posta veya parola hatalı',
+        body: 'Bilgilerinizi kontrol edip tekrar deneyin.',
+      },
+      locked: {
+        title: 'Hesap geçici olarak kilitlendi',
+        body: 'Çok sayıda hatalı deneme yapıldı. 15 dakika sonra tekrar deneyin.',
+      },
+      tooMany: { title: 'Çok fazla deneme', body: 'Lütfen bir dakika bekleyip tekrar deneyin.' },
+      emailTaken: {
+        title: 'Bu e-posta ile bir hesap var',
+        body: 'Giriş yapmayı deneyin. Hesap size ait değilse sistem yöneticisine bildirin.',
+      },
+      error: {
+        title: 'Sunucuya ulaşılamıyor',
+        body: 'İnternet bağlantınızı kontrol edip tekrar deneyin. Sorun sürerse sistem yöneticisine bildirin.',
+      },
+    },
+    fieldErrors: {
+      organizationName: {
+        required: 'Kurum adı gerekli.',
+        tooLong: 'Kurum adı en fazla 100 karakter olabilir.',
+      },
+      fullName: {
+        required: 'Ad soyad gerekli.',
+        tooLong: 'Ad soyad en fazla 100 karakter olabilir.',
+      },
+      email: { required: 'E-posta gerekli.', invalid: 'Geçerli bir e-posta adresi girin.' },
+      password: {
+        required: 'Parola gerekli.',
+        tooShort: 'Parola en az 12 karakter olmalı.',
+        tooLong: 'Parola en fazla 128 karakter olabilir.',
+      },
+      currency: { invalid: 'Para birimi seçin.' },
+      fallback: 'Bu alanı kontrol edin.',
+    },
+  },
   status: {
     title: 'Sistem durumu',
     subtitle: 'Uygulama, API ve veritabanı arasındaki bağlantı',

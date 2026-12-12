@@ -1,19 +1,21 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { createBrowserRouter, RouterProvider } from 'react-router';
 import './styles/tokens.css';
-import { AppShell } from './app/AppShell';
-import { SystemStatusPage } from './features/system-status/SystemStatusPage';
-import { tr } from './i18n/tr';
+import { routes } from './app/router';
+import { SessionProvider } from './app/SessionContext';
 
 const root = document.getElementById('root');
 if (root === null) {
   throw new Error('#root bulunamadı');
 }
 
+const router = createBrowserRouter(routes);
+
 createRoot(root).render(
   <StrictMode>
-    <AppShell title={tr.status.title}>
-      <SystemStatusPage />
-    </AppShell>
+    <SessionProvider>
+      <RouterProvider router={router} />
+    </SessionProvider>
   </StrictMode>,
 );

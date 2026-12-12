@@ -53,9 +53,14 @@ Bu matris bir izin listesidir: yeni bir hücreye izin eklemek kendi mini-spec'in
 - `TenantContext` yalnız oturumdaki kullanıcının kurumundan okunur; URL'den, sorgu dizesinden veya
   istek gövdesinden asla alınmaz.
 - Her kiracı tablosunda `org_id NOT NULL`. Katman 1: EF Core global sorgu filtresi. Katman 2:
-  PostgreSQL **Row Level Security** — her transaction'da `app.current_org` ayarlanır; uygulama
-  veritabanı kullanıcısı RLS'yi aşamaz (tablo sahibi değildir, `BYPASSRLS` yoktur).
-- Filtreyi aşan erişim yalnız Y5'te adlandırılan sistem bileşeninde (`docs/architecture.md`).
+  PostgreSQL **Row Level Security** — her bağlantı açılışında `app.current_org` isteğin kiracısına
+  (yoksa boşa) ayarlanır; boş ayarda hiçbir satır görünmez (plan 0002, Risk 1). Uygulama veritabanı
+  kullanıcısı RLS'yi aşamaz: `scorecard_app` grubunun üyesidir, tablo sahibi değildir, `BYPASSRLS`
+  yoktur. Şemayı ayrı bir sahip bağlantısı kurar (`migrate` komutu, README).
+- Filtreyi aşan erişim yalnız Y5'te adlandırılan sistem bileşeninde (`docs/architecture.md`). Kiracısız
+  e-posta dizini (`organizations.account_directory`) veritabanında da kapalıdır: uygulama rolü tabloyu
+  okuyamaz, yalnız tek e-postanın kaydını döndüren `organizations.find_account` fonksiyonunu çağırır
+  (SECURITY DEFINER), bütün kurumların e-posta listesi dökülemez (spec 0002 AC-13).
 - Kiracılar arası erişim **404** döner.
 
 ## Personal data (KVKK, H3)

@@ -26,6 +26,9 @@
 | npm | Node ile gelen | `package-lock.json` commit edilir |
 | React / TypeScript / Vite | 19 / 5.9 strict / 8 | `package.json` + lock (TS 5.9: typescript-eslint ve openapi-typescript henüz 6+/7'yi desteklemiyor) |
 | ESLint | 10 | `package.json` + lock (plan 0001, A-4) |
+| ASP.NET Core Identity, EFCore.NamingConventions | 10 | `Directory.Packages.props` (spec 0002) |
+| react-router | 8 | `package.json` + lock (spec 0002) |
+| dotnet-ef | 10 | `dotnet-tools.json` (yerel araç; `dotnet tool restore`) |
 
 ## Naming
 
@@ -114,6 +117,8 @@ korunur. Kural ve gerekçe: [ADR 0002](decisions/0002-mockup-spec-bagi.md).
   demektir — para kolonları `Money` dönüştürücüsüyle merkezi `numeric(18,2)` — from bootstrap.
 - **T4:** Önyüzde tutar toplamak (JS `number`) kuruş kaydırır ve karneyle tutarsızlaşır —
   önyüz yalnız biçimlendirir, toplam backend'den gelir (Y2) — from bootstrap.
+- **T5:** .NET değişmez büyük harf (`ToUpperInvariant`) Türkçe "İ"yi "I"ya çevirmez; e-posta ve
+  arama anahtarı normalizasyonunda açıkça eşle (`EmailLookupNormalizer`) — from spec 0002 review.
 
 ## Enforced by tooling
 
