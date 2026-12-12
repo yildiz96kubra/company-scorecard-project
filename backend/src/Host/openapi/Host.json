@@ -1,0 +1,88 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "ScoreCard.Host | v1",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/health": {
+      "get": {
+        "tags": [
+          "HealthEndpoints"
+        ],
+        "operationId": "GetHealth",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DatabaseHealth": {
+        "required": [
+          "status",
+          "majorVersion"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/DatabaseStatus"
+          },
+          "majorVersion": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "DatabaseStatus": {
+        "enum": [
+          "connected",
+          "unreachable"
+        ]
+      },
+      "HealthReport": {
+        "required": [
+          "status",
+          "version",
+          "database"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/HealthStatus"
+          },
+          "version": {
+            "type": "string"
+          },
+          "database": {
+            "$ref": "#/components/schemas/DatabaseHealth"
+          }
+        }
+      },
+      "HealthStatus": {
+        "enum": [
+          "ok",
+          "degraded"
+        ]
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "HealthEndpoints"
+    }
+  ]
+}
