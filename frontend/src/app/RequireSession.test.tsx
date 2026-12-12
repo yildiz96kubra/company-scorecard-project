@@ -37,7 +37,21 @@ describe('RequireSession', () => {
 
   it('AC11_rejects_external_return_url', async () => {
     const backslashPath = '/' + String.fromCharCode(92) + 'kotu.example';
-    for (const unsafe of [null, 'https://kotu.example', '//kotu.example', backslashPath, 'durum']) {
+    // URL ayrıştırıcı sekme/satır sonu karakterlerini siler: "/\t/kotu.example" → "//kotu.example".
+    const controlPaths = [
+      '/\t/kotu.example',
+      '/\n/kotu.example',
+      '/\r/kotu.example',
+      '/durum\u0000',
+    ];
+    for (const unsafe of [
+      null,
+      'https://kotu.example',
+      '//kotu.example',
+      backslashPath,
+      'durum',
+      ...controlPaths,
+    ]) {
       expect(safeReturnPath(unsafe)).toBe('/durum');
     }
     expect(safeReturnPath('/durum?sekme=api')).toBe('/durum?sekme=api');

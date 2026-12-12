@@ -73,6 +73,12 @@ internal sealed class AuthClient(HttpClient http) : IDisposable
 
     public static string NewEmail() => $"kisi.{Guid.NewGuid():N}@ornek.com.tr";
 
+    /// <summary>
+    /// Türkçe büyük harf: "i" → "İ" (U+0130). Kültür verisine (ICU) bağlı kalmadan elle; adreste
+    /// "i" olduğu için sonuç her zaman "İ" içerir.
+    /// </summary>
+    public static string TurkishUpper(string value) => value.Replace('i', 'İ').ToUpperInvariant();
+
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
     public async Task<string> AntiforgeryTokenAsync()

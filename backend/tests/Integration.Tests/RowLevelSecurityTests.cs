@@ -92,6 +92,25 @@ public sealed class RowLevelSecurityTests(PostgresFixture postgres) : IClassFixt
     }
 
     [Fact]
+    public async Task AC13_account_directory_is_not_readable_by_app_role()
+    {
+        var emailA = $"A-{_userA:N}@ORNEK.COM";
+        var emailB = $"B-{_userB:N}@ORNEK.COM";
+        await postgres.OwnerExecuteAsync(
+            "INSERT INTO organizations.account_directory (normalized_email, user_id, org_id) VALUES (@ea, @ua, @oa), (@eb, @ub, @ob)",
+            ("ea", emailA), ("ua", _userA), ("oa", _orgA), ("eb", emailB), ("ub", _userB), ("ob", _orgB));
+        await using var app = await OpenAppAsync(_orgA);
+
+        // Dizin tablosu doğrudan okunamaz: bağlam A iken B'nin (ya da kimsenin) e-postası dökülemez.
+        var dump = await Assert.ThrowsAsync<PostgresException>(() => ReadGuidsAsync(app, "SELECT user_id FROM organizations.account_directory"));
+        Assert.Equal(PostgresErrorCodes.InsufficientPrivilege, dump.SqlState);
+
+        // Tek erişim yolu: verilen tek e-postanın kaydını döndüren fonksiyon (girişte kiracıyı bulmak için).
+        Assert.Equal([_userB], await ReadGuidsAsync(app, $"SELECT user_id FROM organizations.find_account('{emailB}')"));
+        Assert.Empty(await ReadGuidsAsync(app, "SELECT user_id FROM organizations.find_account('YOK@ORNEK.COM')"));
+    }
+
+    [Fact]
     public async Task AC14_role_check_constraint()
     {
         var error = await Assert.ThrowsAsync<PostgresException>(() => InsertUserAsOwnerAsync(Guid.CreateVersion7(), _orgA, "admin"));

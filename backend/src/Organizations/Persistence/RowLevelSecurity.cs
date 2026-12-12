@@ -50,4 +50,33 @@ internal static class RowLevelSecurity
         ALTER TABLE organizations.user_tokens FORCE ROW LEVEL SECURITY;
         CREATE POLICY tenant_isolation ON organizations.user_tokens USING ({UserVisible}) WITH CHECK ({UserVisible});
         """;
+
+    /// <summary>
+    /// Kiracısız e-posta dizini (Y5) veritabanında da kapalı: uygulama rolü tabloyu okuyamaz, yalnız
+    /// verilen TEK e-postanın kaydını döndüren fonksiyonu çağırabilir. Uygulama katmanı aşılsa bile
+    /// bütün kurumların e-posta listesi dökülemez (AC-13, R12). Fonksiyon sahibin yetkisiyle çalışır
+    /// (SECURITY DEFINER); arama yolu sabit. Kayıt için INSERT kalır: tekillik ihlali SELECT
+    /// olmadan da yükselir (409 akışı).
+    /// </summary>
+    public const string DirectoryLookupUp = $"""
+        REVOKE SELECT ON organizations.account_directory FROM {OrganizationsDatabase.AppRole};
+
+        CREATE FUNCTION organizations.find_account(p_normalized_email text)
+            RETURNS TABLE (normalized_email varchar(256), user_id uuid, org_id uuid)
+            LANGUAGE sql STABLE SECURITY DEFINER
+            SET search_path = pg_catalog, pg_temp
+        AS $$
+            SELECT d.normalized_email, d.user_id, d.org_id
+            FROM organizations.account_directory d
+            WHERE d.normalized_email = p_normalized_email
+        $$;
+
+        REVOKE ALL ON FUNCTION organizations.find_account(text) FROM PUBLIC;
+        GRANT EXECUTE ON FUNCTION organizations.find_account(text) TO {OrganizationsDatabase.AppRole};
+        """;
+
+    public const string DirectoryLookupDown = $"""
+        DROP FUNCTION organizations.find_account(text);
+        GRANT SELECT ON organizations.account_directory TO {OrganizationsDatabase.AppRole};
+        """;
 }

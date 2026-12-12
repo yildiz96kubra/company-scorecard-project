@@ -17,8 +17,11 @@ internal sealed class AccountDirectory(OrganizationsDbContext db, TenantContext 
     /// </summary>
     public async Task<Guid?> EnterTenantOfAsync(string normalizedEmail, CancellationToken cancellationToken)
     {
-        var entry = await db.AccountDirectory.AsNoTracking()
-            .SingleOrDefaultAsync(e => e.NormalizedEmail == normalizedEmail, cancellationToken);
+        // Tablo uygulama rolüne kapalı (AC-13); tek e-postalık okuma fonksiyonu (RowLevelSecurity.DirectoryLookupUp).
+        var entry = await db.AccountDirectory
+            .FromSql($"SELECT normalized_email, user_id, org_id FROM organizations.find_account({normalizedEmail})")
+            .AsNoTracking()
+            .SingleOrDefaultAsync(cancellationToken);
         if (entry is null)
         {
             return null;

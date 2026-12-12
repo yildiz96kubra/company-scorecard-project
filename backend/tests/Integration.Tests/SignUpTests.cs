@@ -90,7 +90,8 @@ public sealed class SignUpTests(PostgresFixture postgres) : IClassFixture<Postgr
         }
 
         var secondOrg = $"İkinci {Guid.NewGuid():N}";
-        foreach (var variant in new[] { email, "  " + email.ToUpperInvariant() + " " })
+        // Türkçe klavye: "i" büyük harfte "İ" olur; yine aynı adres sayılır.
+        foreach (var variant in new[] { email, "  " + email.ToUpperInvariant() + " ", AuthClient.TurkishUpper(email) })
         {
             using var client = _app.CreateClient();
             using var response = await client.SignUpAsync(variant, secondOrg);

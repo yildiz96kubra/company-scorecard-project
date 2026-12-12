@@ -59,6 +59,9 @@ public static class OrganizationsModule
             .AddEntityFrameworkStores<OrganizationsDbContext>()
             .AddClaimsPrincipalFactory<SessionClaimsFactory>();
 
+        // R4: Türkçe "İ" de "I" ile eşleşir (T5); Identity varsayılan normalizer yerine.
+        services.Replace(ServiceDescriptor.Scoped<ILookupNormalizer, EmailLookupNormalizer>());
+
         services.ConfigureApplicationCookie(o =>
         {
             o.Cookie.Name = SessionCookieName;

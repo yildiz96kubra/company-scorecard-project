@@ -25,7 +25,8 @@ public sealed class SignInTests(PostgresFixture postgres) : IClassFixture<Postgr
             await owner.SignUpOkAsync(email, orgName, "Ayşe Demir");
         }
 
-        foreach (var variant in new[] { email, " " + email.ToUpperInvariant() + "  " })
+        // Türkçe klavye: "i" büyük harfte "İ" olur; yine aynı hesap.
+        foreach (var variant in new[] { email, " " + email.ToUpperInvariant() + "  ", AuthClient.TurkishUpper(email) })
         {
             using var client = _app.CreateClient();
             using var response = await client.SignInAsync(variant);

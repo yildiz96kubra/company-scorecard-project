@@ -7,9 +7,19 @@ export const SIGN_UP_PATH = '/kayit';
 export const HOME_PATH = '/durum';
 export const RETURN_PARAM = 'donus';
 
+/** Kontrol karakteri (U+0000–U+001F, U+007F) ya da boşluk içeriyor mu? */
+function hasControlOrSpace(value: string): boolean {
+  for (const ch of value) {
+    const code = ch.charCodeAt(0);
+    if (code <= 0x20 || code === 0x7f) return true;
+  }
+  return false;
+}
+
 /**
  * Dönüş adresi yalnız uygulama içi bir yol olabilir (açık yönlendirme yok): "/" ile başlar,
- * "//" ya da ters eğik çizgiyle başlamaz. Değilse açılış sayfası.
+ * "//" ya da ters eğik çizgiyle başlamaz, kontrol karakteri ya da boşluk içermez (URL
+ * ayrıştırıcı sekme ve satır sonunu siler: "/\t/x" → "//x"). Değilse açılış sayfası.
  */
 export function safeReturnPath(value: string | null): string {
   const backslash = String.fromCharCode(92);
@@ -17,7 +27,8 @@ export function safeReturnPath(value: string | null): string {
     value === null ||
     !value.startsWith('/') ||
     value.startsWith('//') ||
-    value.startsWith('/' + backslash)
+    value.startsWith('/' + backslash) ||
+    hasControlOrSpace(value)
   ) {
     return HOME_PATH;
   }

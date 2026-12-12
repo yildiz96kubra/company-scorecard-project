@@ -117,6 +117,8 @@ korunur. Kural ve gerekçe: [ADR 0002](decisions/0002-mockup-spec-bagi.md).
   demektir — para kolonları `Money` dönüştürücüsüyle merkezi `numeric(18,2)` — from bootstrap.
 - **T4:** Önyüzde tutar toplamak (JS `number`) kuruş kaydırır ve karneyle tutarsızlaşır —
   önyüz yalnız biçimlendirir, toplam backend'den gelir (Y2) — from bootstrap.
+- **T5:** .NET değişmez büyük harf (`ToUpperInvariant`) Türkçe "İ"yi "I"ya çevirmez; e-posta ve
+  arama anahtarı normalizasyonunda açıkça eşle (`EmailLookupNormalizer`) — from spec 0002 review.
 
 ## Enforced by tooling
 
