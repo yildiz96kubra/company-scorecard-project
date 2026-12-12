@@ -22,6 +22,10 @@
   `H1_OtherOrgQuote_Returns404`.
 - Hız ayrımı **seçiciyle**: entegrasyon testleri trait `Category=Integration` taşır; hızlı adım bu
   trait'i dışlar, tam-yalnız adım yalnız onu çalıştırır (Two speeds, kural 4).
+  Microsoft Testing Platform sözdizimi: `--filter-query "/[Category!=Integration]"` (hızlı) ve
+  `"/[Category=Integration]"` (tam-yalnız). Seçici bir derlemedeki bütün testleri elerse MTP çıkış
+  kodu 8 verir; bu yüzden iki adım `--ignore-exit-code 8` taşır ve sessiz sıfır-test riskini test
+  sayısı karşılaştırması kapatır (seçicisiz sayı = hızlı + tam-yalnız; plan 0001, Risk 2).
 - **Belirlenimcilik (Determinism):** saat `TimeProvider` ile sabit (`FakeTimeProvider`), kültür
   `tr-TR`, saat dilimi `Europe/Istanbul` sabit, rastgelelik sabit tohumlu; bileşen testlerinde
   animasyon kapalı. Testler makinenin saatine ve yerel ayarına bağlı olamaz.
