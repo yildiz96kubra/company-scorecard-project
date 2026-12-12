@@ -1,39 +1,126 @@
 # Conventions
 
-> **Template — filled during bootstrap.** Only rules that are real: every rule here should be
-> either enforced by tooling (preferred) or checked in review. Aspirations don't belong here.
+> Yalnız gerçek kurallar: her kural ya araçla zorlanır (tercih edilen) ya da incelemede denetlenir.
+> Bootstrap: 2026-12-12.
 
 ## Language
-<!-- Set at bootstrap (step 0) and mirrored in AGENTS.md. Changing it later is allowed — edit both
-     places; existing documents are not translated retroactively. -->
-- Chat language (interviews, sessions): <!-- e.g. Turkish -->
-- Document language (docs/, specs, plans, ADRs, review and verify reports): <!-- e.g. Turkish -->
+- Chat language (interviews, sessions): Türkçe (`tr`)
+- Document language (docs/, specs, plans, ADRs, review and verify reports): Türkçe (`tr`)
 - Always English (protocol, not prose): ANEW core files, template headings and field labels,
   `Status:` values (Draft / Approved / In progress / Shipped), `Approved by / on:`, `Source:`.
-- Code identifiers, branch names, commit messages: <!-- default English; decide consciously -->
+- Code identifiers, branch names, commit messages: İngilizce (sözlükteki EN karşılıklar,
+  `docs/domain.md`).
 - Agent messages (handoff summaries, refusals, `Next:` lines): chat language; command names, file
   paths and protocol fields verbatim.
+- Arayüz metinleri: v1'de yalnız Türkçe, önyüzde tek bir kaynak dosyada toplanır.
 
 ## Language & framework versions
-<!-- Pin what matters. -->
+
+| Bileşen | Sürüm | Sabitleme |
+|---|---|---|
+| .NET SDK / runtime | 10 (LTS), C# 14 | `backend/global.json` |
+| ASP.NET Core, EF Core | 10 | paket sürümleri merkezi (`Directory.Packages.props`) |
+| Npgsql.EntityFrameworkCore.PostgreSQL | 10 | aynı |
+| PostgreSQL | 18 | Testcontainers imaj etiketi; barındırıcı seçilince ona sabitlenir |
+| Node | 26 (LTS) | `.nvmrc` + `package.json` `engines` |
+| npm | Node ile gelen | `package-lock.json` commit edilir |
+| React / TypeScript / Vite | 19 / strict / 8 | `package.json` + lock |
 
 ## Naming
-<!-- Files, types, tests, branches — whatever the team must keep consistent. -->
+
+- Kod: İngilizce, sözlükteki karşılıklar (`Quote`, `QuoteRevision`, `Job`, `RevenueLine`,
+  `Collection`, `Target`, `Expense`, `Scorecard`). Türkçe terim kod tanımlayıcısı olmaz;
+  görünen kimlikler (`TKF-…`, `İŞ-…`) veridir, tanımlayıcı değildir.
+- C#: .NET standart adlandırma, dosya kapsamlı namespace, `nullable` açık, uyarılar hata
+  (`TreatWarningsAsErrors`).
+- TypeScript: `strict`, ESLint + Prettier; bileşen dosyaları `PascalCase.tsx`.
+- Veritabanı: `snake_case` (EFCore.NamingConventions); her modülün şeması kendi adını taşır
+  (`quotes`, `jobs`, `targets`, …).
+- Testler: kuralı taşıyan ad, ör. `K6_PendingLinePastPeriod_IsOverdue` (`docs/testing.md`).
+- Branch ve commit: `docs/git.md`.
 
 ## Error handling
-<!-- The one blessed pattern. What never leaks to users. -->
+
+- **H-1:** İş kuralı ihlali istisna değil, tipli sonuçtur; HTTP'de RFC 9457 **ProblemDetails**
+  olarak makinece okunur bir `code` ile döner (ör. `quote.lost_reason_required`). Doğrulama
+  hataları 400 ve alan listesi döner.
+- **H-2:** Beklenmeyen hata 500 + genel mesaj döner, korelasyon kimliğiyle loglanır. Kullanıcıya
+  stack trace, SQL veya başka bir kiracının verisi asla sızmaz. Kiracılar arası erişim 404'tür.
+- **H-3:** Kullanıcıya gösterilen Türkçe mesajı önyüz `code`'dan eşler; backend kullanıcıya dönük
+  metin üretmez.
 
 ## Data rules
-<!-- e.g. money/percentages use decimal types; timestamps are UTC; IDs are ... -->
+
+- **V1:** Para kodda `Money` değer nesnesi (`decimal`), veritabanında `numeric(18,2)`.
+  `float`/`double` para için yasak.
+- **V2:** N eşit taksitte kuruşa yuvarlanır (`MidpointRounding.AwayFromZero`), kalan kuruş
+  farkı son taksite eklenir; satırların toplamı her zaman sözleşme tutarına eşittir.
+- **V3:** İş tarihleri (tahsilat, gider, geçerlilik) `DateOnly` / `date`. Denetim zaman
+  damgaları UTC, `timestamptz`. Dönem kodda `Period` (`YYYY-AA`), veritabanında ayın ilk günü
+  (`date`).
+- **V4:** "Bugün" ve GECİKTİ hesabı kurumun saat diliminde yapılır (`Organization.time_zone`,
+  varsayılan `Europe/Istanbul`). Saat yalnız `TimeProvider` ile okunur; `DateTime.Now` /
+  `DateTime.UtcNow` doğrudan kullanılmaz.
+- **V5:** İç birincil anahtarlar UUID v7. Görünen numaralar (`TKF-YYYY-NNN`, `İŞ-NNN`) kurum
+  başına sıra ile üretilir.
+- **V6:** Görünen numaraların sayı kısmı en az 3 hane; 1000'den itibaren 4 hane
+  (`TKF-2026-1000`) — brief'teki `NNN` ile ≤2.000 teklif/yıl hedefi arasındaki çelişkinin çözümü.
+- Tutar girişi ve gösterimi `tr-TR`: binlik ayraç, kuruşsuz varsayılan gösterim; saklama 2 ondalık.
+- Her kiracı tablosunda `org_id` zorunludur (`docs/security.md`, Kiracı izolasyonu).
+
+## Arayüz görsel dili ve mockup'lar
+
+Kaynak: brief s. 3–4'teki üç mockup (Karne, Teklif Hattı, İş ve Gelir Planı) — bilgi mimarisi
+korunur. Kural ve gerekçe: [ADR 0002](decisions/0002-mockup-spec-bagi.md).
+
+- **Mockup kuralı:** kullanıcı arayüzü olan her spec, ANALYZE'da üretilen bir Claude artifact
+  mockup'ına bağlanır: spec'in `User experience` bölümünde
+  `Design reference: <artifact bağlantısı> — version <sürüm kimliği>`. Mockup spec'teki her durumu
+  (boş, yükleniyor, hata, başarılı, yetkisiz) gösterir; spec onayı o sürümü tasarım hedefi yapar;
+  mockup değişirse spec revizyonu gerekir. Mockup depoya kopyalanmaz (ANEW-0006).
+- **Yerleşim:** solda sabit lacivert kenar çubuğu (logo "ŞİRKET **KARNESİ**", menü: Karne,
+  Teklif Hattı, İşler ve Gelir, Giderler, Hedefler, Ayarlar; altta sürüm ve kurum adı); üstte
+  beyaz başlık çubuğu (solda sayfa başlığı, sağda "Ad Soyad (Rol)" + baş harfli yuvarlak avatar);
+  içerikte sayfa başlığı + gri alt satır, altında kart ızgarası (geniş ana kart + dar yan kartlar).
+- **Renkler** (Tailwind slate/blue paletine denk):
+
+  | Rol | Renk |
+  |---|---|
+  | Kenar çubuğu, koyu kahraman kart | `#0f172a` (aktif menü `#2563eb`, logo vurgusu `#60a5fa`) |
+  | Sayfa zemini · kart · kart kenarlığı | `#f1f5f9` · `#ffffff` · `#e2e8f0` |
+  | Birincil eylem, gerçekleşme çubuğu, avatar | `#2563eb` |
+  | Hedef çubuğu (grafik) | `#cbd5e1` |
+  | Olumsuz tutar (geciken tahsilat) | `#991b1b` |
+  | Seçili satır · bilgi kutusu (olumlu) | `#eff6ff` · `#f0fdf4` |
+
+- **Durum rozetleri** (büyük harf, yuvarlak hap): TAHSİL EDİLDİ / KAZANILDI → yeşil
+  (`#d1fae5` zemin); GECİKTİ / KAYBEDİLDİ → kırmızı (`#fee2e2`); REVİZYONDA → amber (`#fef3c7`);
+  GÖNDERİLDİ / BEKLİYOR → mavi (açık mavi zemin); TASLAK → gri (`#e2e8f0`). GECİKTİ rozeti gün
+  sayısını taşır ("GECİKTİ · 24 g").
+- **Tipografi ve tutarlar:** sans-serif; kart başlıkları küçük, büyük harf, aralıklı, gri;
+  kahraman sayılar iri ve kalın. Tutarlar `₺` ile, özetlerde K/M kısaltmalı (`₺4,50M`,
+  `₺612K`), tablolarda kısaltmalı, ayrıntıda tam; "KDV hariç" ibaresi sayfa alt satırında.
+- **Mockup verisi** kurgusaldır (brief'teki gibi: "Boreas Mühendislik A.Ş."); gerçek şirket veya
+  kişi adı kullanılmaz.
 
 ## Known traps
-<!-- Starts empty. One line per trap of this stack that a builder can know up front:
-     "<trap> — <what to do instead> — from <spec/finding>". A line is added when triage marks a
-     finding real and the reviewer says a build-time rule would have caught it; the human
-     approves it at triage as Amendment A-n and the Developer writes it in the fix round.
-     Builders read this section before the first plan step.
-     A trap that tooling can catch moves to "Enforced by tooling" instead. -->
+
+- **T1:** EF Core global kiracı filtresi ham SQL'de (`FromSql`, Dapper) ve `IgnoreQueryFilters`
+  ile devreye girmez — ham SQL'de `org_id` koşulu zorunlu; PostgreSQL RLS ikinci ağdır — from bootstrap.
+- **T2:** Npgsql, `timestamptz` kolonuna `Kind=Local/Unspecified` `DateTime` yazınca çalışma anında
+  hata fırlatır — `DateTimeOffset` veya UTC `DateTime` kullan; iş tarihleri `DateOnly` — from bootstrap.
+- **T3:** Hassasiyeti belirtilmemiş `decimal` alan EF Core uyarısı ve sağlayıcı varsayılanı
+  demektir — para kolonları `Money` dönüştürücüsüyle merkezi `numeric(18,2)` — from bootstrap.
+- **T4:** Önyüzde tutar toplamak (JS `number`) kuruş kaydırır ve karneyle tutarsızlaşır —
+  önyüz yalnız biçimlendirir, toplam backend'den gelir (Y2) — from bootstrap.
 
 ## Enforced by tooling
-<!-- List what the compiler/linter/analyzers already enforce, so review doesn't re-litigate it.
-Wire new rules into `scripts/check` whenever possible — prose is advice, tooling is law. -->
+
+Walking skeleton bu listeyi `scripts/check` adımlarına bağlar; bağlanana kadar incelemede denetlenir.
+
+- C# derleyicisi: `nullable`, `TreatWarningsAsErrors`, .NET analizörleri; modül sınırları
+  `internal` ile (Y1'in derleyici kısmı).
+- `dotnet format --verify-no-changes`: biçim.
+- ArchUnitNET testleri: Y1–Y5.
+- ESLint + Prettier + `tsc --noEmit`: önyüz; `dangerouslySetInnerHTML` yasağı ve Y6 (önyüzde
+  doğrudan `fetch` yalnız `src/api/` içinde) ESLint kuralı olarak.
