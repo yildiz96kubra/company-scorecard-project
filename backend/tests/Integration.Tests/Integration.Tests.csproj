@@ -7,6 +7,7 @@
   <ItemGroup>
     <ProjectReference Include="../../src/Host/Host.csproj" />
     <ProjectReference Include="../../src/SharedKernel/SharedKernel.csproj" />
+    <ProjectReference Include="../../src/Organizations/Organizations.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Testcontainers.PostgreSql" />
