@@ -63,7 +63,7 @@ Her biri ArchUnitNET (backend) veya ESLint kuralı (önyüz) ile test edilir.
   hiçbir modüle bağımlı değildir.
 - **Y5 (H1):** `IgnoreQueryFilters` ve kiracı filtresini aşan erişim yalnız tek, adı açıkça
   konmuş bir sistem bileşeninde bulunabilir (ör. kurum silme / haftalık özet zamanlayıcısı;
-  walking skeleton'da adlandırılır).
+  bileşen kiracı (H1) spec'inde adlandırılır — walking skeleton kiracı yapısını kapsamaz).
 - **Y6:** Önyüz yalnız backend HTTP API'sini çağırır; API tipleri OpenAPI'den üretilir, elle
   yazılmaz.
 
