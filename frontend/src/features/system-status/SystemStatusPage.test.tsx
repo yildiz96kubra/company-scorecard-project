@@ -85,6 +85,8 @@ describe('SystemStatusPage', () => {
     unmount();
 
     // 3) Zaman aşımı (R10): API 5 sn içinde yanıt vermezse "Sunucuya ulaşılamıyor".
+    // Sınır spec'in değeridir (R10: 5 sn), yalnız koddaki sabit değil.
+    expect(API_TIMEOUT_MS).toBe(5000);
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     server.use(
       http.get('/api/health', async () => {
