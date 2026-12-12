@@ -14,3 +14,10 @@ fix-2 lands here with `Deferred by: auto`). Nothing lands here without that deci
   — Recommendation: <the reviewer's action> — Deferred by: <name, or auto>, <YYYY-MM-DD>, <why>
   A decision deferred at bootstrap (its REPORT) uses Source: bootstrap <YYYY-MM-DD>.
 -->
+
+- **B-1** — Tahakkuk (hak ediş) esası: hizmet şirketleri için gerçekleşme esası parametresi — Source: bootstrap 2026-12-12 — Severity: — — Recommendation: v1 yalnız nakit (domain B1); gerçekleşme hesabı tek noktada tutulduğu için ileride Scorecard'a eklenir; pilot geri bildirimi isterse spec açılır — Deferred by: human (bootstrap kapısı), 2026-12-12, v1 kapsamı nakit esası
+- **B-2** — Ay kapanışı kilidi (geçmiş ayı düzeltmeye kapatma) — Source: bootstrap 2026-12-12 — Severity: — — Recommendation: v1 serbest + EventLog (domain B2); pilot geri bildirimine göre karar — Deferred by: human (bootstrap kapısı), 2026-12-12, pilot verisi bekleniyor
+- **B-3** — Ek hedef metrikleri (yeni iş sayısı, marj, tahsilat oranı) — Source: bootstrap 2026-12-12 — Severity: — — Recommendation: v1 yalnız tahsil edilen gelir (domain B4); hedef modeli metrik alanını taşıdığı için şema değişikliği gerekmez — Deferred by: human (bootstrap kapısı), 2026-12-12, v1 kapsam dışı
+- **B-4** — Fiyatlama modeli (kurum başı sabit mi, kullanıcı başı mı) — Source: bootstrap 2026-12-12 — Severity: — — Recommendation: satış kararı; v1'de faturalama/abonelik kodu yok, pilot ücretsiz veya elle yönetilir — Deferred by: human (bootstrap kapısı), 2026-12-12, mimariyi etkilemiyor
+- **B-5** — KDV dahil (brüt) gösterim tercihi — Source: bootstrap 2026-12-12 — Severity: — — Recommendation: v1 yalnız KDV hariç (domain B7, K12); brüt gösterim KDV oranı alanı gerektirir, ayrı spec — Deferred by: human (bootstrap kapısı), 2026-12-12, v1 kapsam dışı
+- **B-6** — Barındırma yeri (Türkiye / yurt dışı) ve KVKK yurt dışı aktarım uyumu — Source: bootstrap 2026-12-12 — Severity: High (H3) — Recommendation: pilot canlıya geçmeden ÖNCE karara bağlanmalı; PostgreSQL ana sürümü de seçilen barındırıcıya sabitlenir — Deferred by: human (bootstrap kapısı), 2026-12-12, barındırıcı henüz seçilmedi

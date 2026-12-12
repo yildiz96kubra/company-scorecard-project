@@ -1,6 +1,7 @@
 # Testing
 
-> **Template — filled during bootstrap.**
+> Bootstrap: 2026-12-12. Proje bölümleri ("Frameworks & layout", "What must be tested") Türkçe;
+> ANEW sözleşme bölümleri olduğu gibi korunur.
 
 ## The contract
 - Every acceptance criterion maps to at least one test (criterion ↔ test map lives in the plan).
@@ -8,11 +9,43 @@
 - The whole suite runs inside `scripts/check` — one command, everywhere.
 
 ## Frameworks & layout
-<!-- Test framework(s), where tests live, naming pattern. -->
+
+| Katman | Araç | Yer | Profil |
+|---|---|---|---|
+| Birim (backend) | xUnit v3, yerleşik assert'ler (ticari lisanslı assert kütüphanesi yok) | `backend/tests/<Modül>.Tests/` | fast |
+| Mimari | ArchUnitNET | `backend/tests/Architecture.Tests/` | fast |
+| Entegrasyon (backend) | xUnit v3 + Testcontainers (PostgreSQL 18) + `WebApplicationFactory` | `backend/tests/Integration.Tests/`, trait `Category=Integration` | full |
+| Bileşen (önyüz) | Vitest + React Testing Library + MSW | `frontend/src/**/*.test.tsx` | fast |
+| e2e (tarayıcı) | **Yok (v1)** — kritik zincir API entegrasyon testiyle kanıtlanır | — | — |
+
+- Test adı kuralı taşır: `<Kural>_<Senaryo>_<Beklenen>`, ör. `K6_PendingLinePastPeriod_IsOverdue`,
+  `H1_OtherOrgQuote_Returns404`.
+- Hız ayrımı **seçiciyle**: entegrasyon testleri trait `Category=Integration` taşır; hızlı adım bu
+  trait'i dışlar, tam-yalnız adım yalnız onu çalıştırır (Two speeds, kural 4).
+- **Belirlenimcilik (Determinism):** saat `TimeProvider` ile sabit (`FakeTimeProvider`), kültür
+  `tr-TR`, saat dilimi `Europe/Istanbul` sabit, rastgelelik sabit tohumlu; bileşen testlerinde
+  animasyon kapalı. Testler makinenin saatine ve yerel ayarına bağlı olamaz.
+- **Veri hijyeni (Resource hygiene 5):** entegrasyon çalıştırması temiz bir PostgreSQL container'ı
+  ile başlar ve sonunda kaldırılır; testler birbirinin verisine güvenmez (her test kendi kurumunu
+  oluşturur — bu aynı zamanda H1'i doğal olarak sınar).
+- UI ekran görüntüleri (Evidence for UI criteria): VERIFY oturumu, depo dışında headless bir
+  tarayıcı betiğiyle (Playwright) alır; betik ve görüntüler depoya ve check'e girmez.
 
 ## What must be tested
-<!-- e.g. every business rule (BR-n), every boundary/forbidden dependency; the e2e journeys and
-     budget, if the project has e2e at all (Test layers). -->
+- Her iş kuralı (K1–K12, K7a, B1–B5, B7) ve veri kuralı (V1–V6) en az bir birim testiyle
+  (`docs/domain.md`, `docs/conventions.md`). Özellikle: V2 taksit toplamı = sözleşme tutarı,
+  K7a tahsilat ayı, K6 GECİKTİ'nin kurum saat dilimine göre hesabı, B3 bölmede toplamın korunması.
+- Her yasak bağımlılık Y1–Y6 bir mimari testle (veya önyüz için ESLint kuralıyla).
+- **H1:** her API uç noktası için kiracılar arası erişim testi — başka kurumun kaydı **404**
+  döner (403 değil; varlığı da sızmaz). RLS politikası ayrıca doğrudan SQL ile sınanır.
+- **H2:** rol × işlem matrisi (`docs/security.md`) — her hücre için izin/ret testi; görüntüleyici
+  her yazma isteğinde reddedilir; kimliksiz istek her korumalı uç noktada 401 alır.
+- Zincir uçtan uca (entegrasyon): teklif → revizyon → kazanıldı → iş + satırlar → tahsilat →
+  karnede gerçekleşme, tek transaction'da geri alma dahil.
+- Önyüz: her ekranın spec'teki durumları (boş, yükleniyor, hata, başarılı, yetkisiz); karne
+  ekranının dar (telefon) görünümde okunabilirliği.
+- e2e bütçesi: **0 yolculuk / 0 dk** (v1). Bir e2e eklemek bu bütçeyi değiştiren bir karardır.
+- Kapsam yüzdesi eşiği yoktur; kanıt kabul kriteri ↔ test eşlemesidir.
 
 ## Test layers
 1. **The cheapest test that proves the criterion.** Unit first, then component or integration

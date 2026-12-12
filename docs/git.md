@@ -1,6 +1,7 @@
 # Git
 
-> **Template — adjust at bootstrap.** Defaults below are safe; loosen consciously, not accidentally.
+> Bootstrap (2026-12-12): ANEW'in güvenli varsayılanları olduğu gibi kabul edildi. Remote: GitHub
+> (`origin`). Branch adları ve commit mesajları İngilizce (`docs/conventions.md`, Language).
 
 ## Branching
 - `feature/<spec-no>-<short-name>` — **no branch without a spec.** Also for CHANGE-lane mini-specs.
@@ -47,11 +48,13 @@
 ## Trivial changes
 <!-- Set at bootstrap. Applies only to requests the change-request triage rubric
      (workflows/change-request.md) classifies as TRIVIAL: no acceptance criterion changes, no shared code. -->
-- Policy: **(1) PR + one reviewer, no spec** — default; alternatives: (2) direct commit allowed on a
-  `trivial/<short-name>` branch · (3) everything goes through a mini-spec (`specs/TEMPLATE-mini.md`,
-  its number from `./scripts/number spec`; no ANALYZE here: run the self-critique pass of
-  `prompts/spec.md`, then `Self-critique: done`).
+- Policy: **(1) PR + one reviewer, no spec** — chosen at bootstrap (2026-12-12). Branch
+  `trivial/<short-name>`, tek dar commit, check yeşil, bir kişinin PR onayı.
+- Hassas alanlara (H1–H3, `docs/domain.md`) dokunan hiçbir değişiklik TRIVIAL sayılmaz.
 - Always: one narrow commit, `scripts/check` green. A second file or a new test means re-triage.
 
 ## Pull requests
 - PR template checklist completed; `scripts/check` green in CI; squash-merge.
+- GitHub'da `main` için branch koruması: PR zorunlu, CI `check` (ve `doctor`) zorunlu durum
+  kontrolü, birleştirmeden önce branch güncel olmalı. Ayarı depo sahibi GitHub'da açar
+  (bootstrap raporunda açık iş).

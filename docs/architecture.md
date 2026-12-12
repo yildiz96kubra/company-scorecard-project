@@ -1,25 +1,73 @@
 # Architecture
 
-> **Template — filled during bootstrap.** Describe the architecture you *decided on*, not an
-> aspiration. Agents read this file before planning; vague answers here become vague code.
+> Kararlaştırılan mimari (bootstrap, 2026-12-12). Ajanlar plan yapmadan önce bu dosyayı okur.
 
 ## System overview
-<!-- 3–6 sentences: what the system is, its architectural style (monolith / modular monolith /
-services / etc.), and the one-line reason for that choice (link the ADR). -->
+
+Şirket Karnesi bir **modüler monolittir**: tek bir ASP.NET Core (.NET 10) uygulaması, tek bir
+PostgreSQL 18 veritabanı (modül başına bir şema) ve ayrı bir React 19 + TypeScript SPA. Gerekçe:
+küçük ekip, kurum başına ≤10 kullanıcı ve sıkı bağlı bir zincir (teklif kazanıldı → iş → satırlar)
+tek transaction ister; dağıtık mimari bu ölçekte yalnız maliyettir —
+[ADR 0001](decisions/0001-moduler-monolit.md). Performans hedefi v1: kurum başına ≤10 kullanıcı,
+≤2.000 teklif/yıl, karne < 2 sn.
+
+Depo düzeni (walking skeleton'da oluşturulur):
+
+```
+backend/   ScoreCard.slnx · src/<Modül>/ (her modül ayrı .csproj) · src/Host/ · tests/
+frontend/  Vite + React SPA · src/features/<ekran>/ · src/api/ (OpenAPI'den üretilen tipler)
+```
 
 ## Modules / components and ownership
-<!-- One row per module: single responsibility + the data it owns (conceptual, not table-level). -->
+
+Her modül ayrı bir `.csproj`'dur; dışarıya yalnız `Contracts` (public arayüz ve DTO'lar) açılır,
+geri kalan her şey `internal`'dır — sınırı derleyici korur.
 
 | Module | Single responsibility | Owns |
 |---|---|---|
-| | | |
+| Organizations | Kurum, kullanıcı, rol, kimlik doğrulama (H2) | Organization, User |
+| Customers | Hafif müşteri kartı | Customer |
+| Quotes | Teklif yaşam döngüsü, revizyonlar, kayıp nedeni (K1–K3) | Quote, QuoteRevision |
+| Jobs | İş, dağıtım şablonları, gelir planı satırları, tahsilat (K4–K7a, B3, B5) | Job, RevenueLine |
+| Expenses | Gider ve tekrar kuralları (K9) | Expense |
+| Targets | Ay hedefleri, roll-up, hedef tarihçesi (K8) | Target, hedef tarihçesi |
+| Scorecard | Karne hesabının **tek** yeri (K10, B1); yalnız okur | Hiçbir şey |
+| Import | Excel içe aktarımı (müşteri, açık teklif, gider) | Aktarım oturumu ve raporu |
+| Audit | EventLog (K11), yalnız ekleme | EventLog |
+| Digest | Haftalık karne e-postası | Gönderim kaydı |
+| SharedKernel | `Money`, `Period`, `TenantContext`, kimlik tipleri | Hiçbir şey |
+| Host | Uygulama girişi: DI, kimlik doğrulama hattı, uç nokta kaydı, migration'lar | Hiçbir şey |
+| frontend | Ekranlar ve sunum; tutar yalnız biçimlendirilir | Hiçbir şey (sunucu durumu) |
 
 ## Communication rules
-<!-- When is a direct call allowed, when an event/message, when is it forbidden? -->
+
+- Modüller birbirini yalnız `Contracts` arayüzü üzerinden, süreç içinde ve doğrudan çağırır.
+- Bir isteğin bütün yazmaları **tek transaction** içindedir (ör. "teklif kazanıldı" Jobs'un iş
+  açma komutunu çağırır; ikisi birlikte commit edilir ya da birlikte geri alınır).
+- Mesaj kuyruğu / olay veri yolu yoktur. EventLog'a yazma Audit'in `Contracts`'ı üzerinden, aynı
+  transaction içinde yapılır.
+- Scorecard, sahibi olan modüllerin `Contracts` sorgu arayüzlerinden okur. Performans gereği
+  doğrudan SQL görünümü gerekirse bu bir ADR ile ve yalnız okuma için açılır.
+- Önyüz yalnız backend HTTP API'sini çağırır.
 
 ## Forbidden dependencies (make them testable)
-<!-- Concrete prohibitions an architecture test could assert, e.g.
-"Module A never accesses Module B's internal types or storage — only its public interface." -->
+
+Her biri ArchUnitNET (backend) veya ESLint kuralı (önyüz) ile test edilir.
+
+- **Y1:** Bir modül başka bir modülün `internal` tiplerine, `DbContext`'ine veya tablolarına
+  erişmez; yalnız `Contracts` üzerinden konuşur.
+- **Y2:** Scorecard hiçbir şey yazmaz (komut, `SaveChanges`, INSERT/UPDATE yok). Karne rakamları
+  başka hiçbir yerde — önyüz dahil — hesaplanmaz; önyüz yalnız gösterir.
+- **Y3:** Import hiçbir tabloya doğrudan yazmaz; hedef modülün public komutlarını kullanır.
+- **Y4:** Modüllerin domain çekirdeği EF Core'a ve ASP.NET Core'a bağımlı değildir. SharedKernel
+  hiçbir modüle bağımlı değildir.
+- **Y5 (H1):** `IgnoreQueryFilters` ve kiracı filtresini aşan erişim yalnız tek, adı açıkça
+  konmuş bir sistem bileşeninde bulunabilir (ör. kurum silme / haftalık özet zamanlayıcısı;
+  walking skeleton'da adlandırılır).
+- **Y6:** Önyüz yalnız backend HTTP API'sini çağırır; API tipleri OpenAPI'den üretilir, elle
+  yazılmaz.
 
 ## Deliberately out of scope
-<!-- Conscious non-goals for the current version. -->
+
+Mikroservisler · mesaj aracısı · event sourcing / CQRS ayrı okuma modeli (EventLog yalnız denetim
+izidir) · birden çok veritabanı · on-prem kurulum · public API (v2) · muhasebe entegrasyonu (v2).
