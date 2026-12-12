@@ -74,6 +74,8 @@ Kodda İngilizce karşılık kullanılır (`docs/conventions.md`, Naming); dokü
 - **K7a:** Bir tahsilat, satırın planlandığı dönemin değil **tahsilat tarihinin ayının**
   gerçekleşmesine yazılır. Mart'a planlanıp Nisan'da tahsil edilen tutar Nisan gerçekleşmesidir;
   Mart'ta geciken tahsilat olarak görünür.
+  ⚠ Açık karar: brief mockup'ı (s. 4) geç tahsilatı planlanan aya yazıyor — `specs/backlog.md` B-7.
+  Gerçekleşme hesabına dokunan spec, B-7 kararlaşmadan onaylanmaz.
 - **K8:** Hedef = dönem (ay) × metrik. Çeyrek ve yıl hedefi ay hedeflerinin toplamıdır (roll-up);
   elle çeyrek hedefi girilebilir, toplamla farkı uyarıyla gösterilir. Hedef değişikliği tarihçeli
   tutulur (kim, ne zaman, eski değer). Hedef girilirken geçen yılın gerçekleşmesi yanında gösterilir.
