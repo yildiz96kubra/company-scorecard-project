@@ -119,8 +119,8 @@ ekranların kendisi ve barındırma.
 ## Scorecard (fill at ship — honest numbers make the process improvable)
 | Metric | Value |
 |---|---|
-| Spec revisions | |
-| Fix rounds | |
-| Review findings: real / noise / deferred | |
-| Regressions introduced | |
-| Bugs escaped to production | |
+| Spec revisions | 0 (onaydan sonra yalnız protokol değeri yok→none, anlam aynı) |
+| Fix rounds | 2 (fix-1 belge, fix-2 test) |
+| Review findings: real / noise / deferred | 2 / 2 / 1 (review r1 + VERIFY r1; plan check ayrı) |
+| Regressions introduced | 0 |
+| Bugs escaped to production | — (henüz dağıtım yok, B-6) |
