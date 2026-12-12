@@ -18,13 +18,14 @@
 
 | Bileşen | Sürüm | Sabitleme |
 |---|---|---|
-| .NET SDK / runtime | 10 (LTS), C# 14 | `backend/global.json` |
+| .NET SDK / runtime | 10 (LTS), C# 14 | `global.json` (depo kökü; SDK 10.0.100+, `latestFeature`) |
 | ASP.NET Core, EF Core | 10 | paket sürümleri merkezi (`Directory.Packages.props`) |
 | Npgsql.EntityFrameworkCore.PostgreSQL | 10 | aynı |
 | PostgreSQL | 18 | Testcontainers imaj etiketi; barındırıcı seçilince ona sabitlenir |
 | Node | 26 (LTS) | `.nvmrc` + `package.json` `engines` |
 | npm | Node ile gelen | `package-lock.json` commit edilir |
-| React / TypeScript / Vite | 19 / strict / 8 | `package.json` + lock |
+| React / TypeScript / Vite | 19 / 5.9 strict / 8 | `package.json` + lock (TS 5.9: typescript-eslint ve openapi-typescript henüz 6+/7'yi desteklemiyor) |
+| ESLint | 10 | `package.json` + lock (plan 0001, A-4) |
 
 ## Naming
 
@@ -116,11 +117,17 @@ korunur. Kural ve gerekçe: [ADR 0002](decisions/0002-mockup-spec-bagi.md).
 
 ## Enforced by tooling
 
-Walking skeleton bu listeyi `scripts/check` adımlarına bağlar; bağlanana kadar incelemede denetlenir.
+Her madde bir `scripts/check.conf` adımına bağlıdır (walking skeleton, spec 0001).
 
-- C# derleyicisi: `nullable`, `TreatWarningsAsErrors`, .NET analizörleri; modül sınırları
-  `internal` ile (Y1'in derleyici kısmı).
-- `dotnet format --verify-no-changes`: biçim.
-- ArchUnitNET testleri: Y1–Y5.
-- ESLint + Prettier + `tsc --noEmit`: önyüz; `dangerouslySetInnerHTML` yasağı ve Y6 (önyüzde
-  doğrudan `fetch` yalnız `src/api/` içinde) ESLint kuralı olarak.
+- C# derleyicisi (`backend-build`): `nullable`, `TreatWarningsAsErrors`, .NET analizörleri
+  (`latest-recommended`), `EnforceCodeStyleInBuild`; modül sınırları `internal` ile (Y1'in
+  derleyici kısmı).
+- `dotnet format --verify-no-changes` (`backend-format`): biçim, `.editorconfig`.
+- ArchUnitNET testleri (`backend-unit`, `backend/tests/Architecture.Tests/`): bugün Y4; Y1–Y3 ve
+  Y5 ilgili modüller açıldıkça aynı projeye eklenir.
+- ESLint 10 + Prettier (`frontend-lint`) ve `tsc -b` (`frontend-typecheck`): önyüz.
+  `no-restricted-syntax`: `dangerouslySetInnerHTML` yasağı (her yerde); `no-restricted-globals` +
+  `no-restricted-syntax`: doğrudan `fetch` / `window.fetch` yalnız `src/api/` içinde (Y6).
+- `frontend-api-types`: `src/api/schema.d.ts` backend'in derleme anındaki OpenAPI belgesinden
+  üretilir; belge ya da tipler commit'tekinden farklıysa kırmızı (Y6).
+- `dependency-audit-backend` / `dependency-audit-frontend` (tam profil): high/critical açık kırmızı.

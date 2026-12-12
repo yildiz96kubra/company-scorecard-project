@@ -21,8 +21,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # The bootstrap workflow may add toolchain setup steps here (e.g. setup-java, setup-node)
-      # to match the commands it writes into scripts/check.conf.
+      # Toolchain for the commands in scripts/check.conf (spec 0001, R9). Docker is preinstalled
+      # on ubuntu runners (backend-integration, Testcontainers).
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json   # plan 0001, A-1: SDK pinned at the repo root
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
       # --fast is for the inner loop only; CI always runs the full contract (docs/testing.md).
       - name: Verification contract
         run: |

@@ -1,0 +1,50 @@
+/* Görsel dil — docs/conventions.md, "Arayüz görsel dili ve mockup'lar". Renkler yalnız buradan. */
+:root {
+  --color-sidebar: #0f172a;
+  --color-sidebar-line: #1e293b;
+  --color-sidebar-text: #94a3b8;
+  --color-sidebar-pill: #cbd5e1;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-logo-accent: #60a5fa;
+  --color-page: #f1f5f9;
+  --color-card: #ffffff;
+  --color-border: #e2e8f0;
+  --color-target-bar: #cbd5e1;
+  --color-text: #0f172a;
+  --color-text-body: #334155;
+  --color-text-muted: #475569;
+  --color-text-subtle: #64748b;
+  --color-text-placeholder: #94a3b8;
+  --color-negative: #991b1b;
+  --color-negative-text: #7f1d1d;
+  --color-negative-line: #fecaca;
+  --color-pill-green-bg: #d1fae5;
+  --color-pill-green-fg: #065f46;
+  --color-pill-red-bg: #fee2e2;
+  --color-pill-red-fg: #991b1b;
+  --color-pill-amber-bg: #fef3c7;
+  --color-pill-gray-bg: #e2e8f0;
+  --color-pill-gray-fg: #334155;
+  --color-selected-row: #eff6ff;
+  --color-info-green: #f0fdf4;
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-logo-accent);
+  outline-offset: 2px;
+}
