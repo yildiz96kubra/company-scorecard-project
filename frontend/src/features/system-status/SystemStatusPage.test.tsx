@@ -60,7 +60,7 @@ describe('SystemStatusPage', () => {
 
     // 1) Ağ hatası.
     server.use(healthNetworkError);
-    render(<SystemStatusPage />);
+    const { unmount } = render(<SystemStatusPage />);
     const alert = await screen.findByRole('alert');
     expect(within(alert).getByText('Sunucuya ulaşılamıyor')).toBeInTheDocument();
     expect(within(card('API')).getByText('ULAŞILAMIYOR')).toBeInTheDocument();
@@ -82,9 +82,9 @@ describe('SystemStatusPage', () => {
     expect(cardArea()).toHaveAttribute('aria-busy', 'true');
     release();
     expect(await within(card('VERİTABANI')).findByText('PostgreSQL 18')).toBeInTheDocument();
-  });
+    unmount();
 
-  it('AC4_R10_api_timeout_after_5s_shows_unreachable', async () => {
+    // 3) Zaman aşımı (R10): API 5 sn içinde yanıt vermezse "Sunucuya ulaşılamıyor".
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     server.use(
       http.get('/api/health', async () => {
@@ -93,12 +93,10 @@ describe('SystemStatusPage', () => {
       }),
     );
     render(<SystemStatusPage />);
-
     await act(async () => {
       await vi.advanceTimersByTimeAsync(API_TIMEOUT_MS - 1);
     });
     expect(within(card('API')).getByText('KONTROL EDİLİYOR')).toBeInTheDocument();
-
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1);
     });
