@@ -1,6 +1,6 @@
 # Spec 0001 — Walking skeleton: .NET 10 + PostgreSQL 18 + React iskeleti
 
-- Status: Approved
+- Status: In progress
 - Mode: lite
 - Plan: `specs/plans/0001-plan.md`
 - Self-critique: done
