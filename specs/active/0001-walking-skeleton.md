@@ -83,7 +83,7 @@ ekranların kendisi ve barındırma.
   spec; menü ekranlarının kendisi; dar ekran (telefon) düzeni — Karne spec'inde; barındırma ve
   dağıtım (B-6); EventLog; iş veri modeli ve migration'ları; ekran görüntüsü otomasyonu (VERIFY'da
   depo dışında yapılır).
-- Sensitive area: yok — bu spec H1–H3'e dokunmaz.
+- Sensitive area: none — bu spec H1–H3'e dokunmaz.
 
 ## Acceptance criteria
 - [ ] AC-1 — Açılış sayfasında kabuk görünür: logo, altı menü öğesi (Karne, Teklif Hattı, İşler ve
