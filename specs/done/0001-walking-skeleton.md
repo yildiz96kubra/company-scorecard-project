@@ -1,6 +1,6 @@
 # Spec 0001 — Walking skeleton: .NET 10 + PostgreSQL 18 + React iskeleti
 
-- Status: In progress
+- Status: Shipped
 - Mode: lite
 - Plan: `specs/plans/0001-plan.md`
 - Self-critique: done
@@ -86,35 +86,35 @@ ekranların kendisi ve barındırma.
 - Sensitive area: none — bu spec H1–H3'e dokunmaz.
 
 ## Acceptance criteria
-- [ ] AC-1 — Açılış sayfasında kabuk görünür: logo, altı menü öğesi (Karne, Teklif Hattı, İşler ve
+- [x] AC-1 — Açılış sayfasında kabuk görünür: logo, altı menü öğesi (Karne, Teklif Hattı, İşler ve
   Gelir, Giderler, Hedefler, Ayarlar) bu sırayla, her biri "Yakında" etiketli ve etkisiz (tıklama
   ve klavye ile seçim sayfayı değiştirmez), menü altında uygulama sürümü.
-- [ ] AC-2 — Durum kontrolü sürerken API ve veritabanı kartları "KONTROL EDİLİYOR" gösterir ve
+- [x] AC-2 — Durum kontrolü sürerken API ve veritabanı kartları "KONTROL EDİLİYOR" gösterir ve
   kart alanı meşgul olarak işaretlenir.
-- [ ] AC-3 — API ve veritabanı erişilebilirken üç kart da "BAĞLI/ÇALIŞIYOR" gösterir; API kartı
+- [x] AC-3 — API ve veritabanı erişilebilirken üç kart da "BAĞLI/ÇALIŞIYOR" gösterir; API kartı
   uygulama sürümünü, veritabanı kartı "PostgreSQL 18"i, sayfa son kontrol saatini gösterir.
-- [ ] AC-4 — API'ye ulaşılamadığında "Sunucuya ulaşılamıyor" uyarısı ve "Tekrar dene" görünür;
+- [x] AC-4 — API'ye ulaşılamadığında "Sunucuya ulaşılamıyor" uyarısı ve "Tekrar dene" görünür;
   API "ULAŞILAMIYOR", veritabanı "BİLİNMİYOR"; "Tekrar dene" kontrolü yeniden başlatır (AC-2
   durumuna geçer).
-- [ ] AC-5 — API çalışıp veritabanına ulaşılamadığında "Veritabanına ulaşılamıyor" uyarısı ve
+- [x] AC-5 — API çalışıp veritabanına ulaşılamadığında "Veritabanına ulaşılamıyor" uyarısı ve
   "Tekrar dene" görünür; API "BAĞLI", veritabanı "ULAŞILAMIYOR"; API'nin durum yanıtı
   bozukluğu bildirir (sağlıklı yanıttan ayırt edilebilir).
-- [ ] AC-6 — Hiçbir durum yanıtı ve ekran bağlantı dizesi, sunucu adı/portu, stack trace veya
+- [x] AC-6 — Hiçbir durum yanıtı ve ekran bağlantı dizesi, sunucu adı/portu, stack trace veya
   hata ayrıntısı içermez — veritabanı erişilemezken de.
-- [ ] AC-7 — API'nin veritabanı kontrolü gerçek bir PostgreSQL 18 ile entegrasyon testinde
+- [x] AC-7 — API'nin veritabanı kontrolü gerçek bir PostgreSQL 18 ile entegrasyon testinde
   "bağlı" ve veritabanı durdurulmuşken "ulaşılamıyor" sonucunu verir.
-- [ ] AC-8 — `./scripts/check --fast` ve `./scripts/check` gerçek adımlarla yeşil; hızlı profil
+- [x] AC-8 — `./scripts/check --fast` ve `./scripts/check` gerçek adımlarla yeşil; hızlı profil
   en az bir backend birim, bir mimari (Y4) ve bir önyüz bileşen testi, tam profil bunlara ek
   olarak AC-7'nin entegrasyon testini ve bağımlılık taramasını çalıştırır; `Residue: clean
   (fast + full)`; her test adımı hız bayraklarıyla da aynı sayıda test çalıştırır.
-- [ ] AC-9 — PR'da CI tam sözleşmeyi .NET 10 ve Node 26 ile çalıştırır ve yeşil döner.
+- [x] AC-9 — PR'da CI tam sözleşmeyi .NET 10 ve Node 26 ile çalıştırır ve yeşil döner.
 
 ## Definition of Done
-- [ ] Every acceptance criterion mapped to proof (test or reproducible observation)
-- [ ] `scripts/check` green
-- [ ] Independent review done; real findings fixed, noise rejected with written rationale, deferred ones in `specs/backlog.md`
-- [ ] Docs / ADRs updated if behavior or architecture changed
-- [ ] Spec moved to `specs/done/` (it becomes immutable there)
+- [x] Every acceptance criterion mapped to proof (test or reproducible observation)
+- [x] `scripts/check` green
+- [x] Independent review done; real findings fixed, noise rejected with written rationale, deferred ones in `specs/backlog.md`
+- [x] Docs / ADRs updated if behavior or architecture changed
+- [x] Spec moved to `specs/done/` (it becomes immutable there)
 
 ## Scorecard (fill at ship — honest numbers make the process improvable)
 | Metric | Value |
